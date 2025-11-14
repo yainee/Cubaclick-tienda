@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cubaclick – Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo-title">
+      <div class="logo-circle">C</div>
+      <div>
+        <h1>Cubaclick</h1>
+        <p class="subtitle">Productos · Combos · Remesas · Sorpresas</p>
+      </div>
+    </div>
+    <button id="adminBtn" class="admin-btn" type="button">Administración</button>
+  </header>
+
+  <main>
+    <section id="homeSection" class="section active">
+      <div class="hero" id="heroPortada">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h2>¡Bienvenid@ a Cubaclick!</h2>
+          <p>
+            Toca un botón arriba para ver <strong>Productos</strong>, <strong>Combos</strong>,
+            calcular <strong>Remesas</strong>, o saber más en <strong>Conócenos</strong>.
+          </p>
+          <p class="hero-note">
+            Checkout por WhatsApp que exige: nombre y apellidos, teléfono, dirección,
+            aclarar que es de tu familiar y nota opcional al mensajero.
+          </p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn" data-target="productosSection" type="button">Productos</button>
+        <button class="nav-btn" data-target="combosSection" type="button">Combos</button>
+        <button class="nav-btn" data-target="remesasSection" type="button">Remesas</button>
+        <button class="nav-btn" data-target="conocenosSection" type="button">Conócenos</button>
+      </nav>
+
+      <section class="featured">
+        <h2>Productos destacados</h2>
+        <div id="featuredList" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="productosSection" class="section">
+      <h2>Productos</h2>
+      <div class="layout">
+        <aside class="sidebar">
+          <h3>Categorías</h3>
+          <ul id="categoryList"></ul>
+        </aside>
+        <div class="content">
+          <div class="content-header">
+            <h3 id="categoryTitle">Selecciona una categoría</h3>
+            <button id="viewCartBtn" class="secondary" type="button">Ver carrito</button>
+          </div>
+          <div id="productList" class="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="combosSection" class="section">
+      <h2>Combos</h2>
+      <div id="comboList" class="grid"></div>
+    </section>
+
+    <section id="remesasSection" class="section">
+      <h2>Calculadora de Remesas</h2>
+      <form id="remesasForm" class="card form-grid">
+        <label>
+          Monto en USD ($)
+          <input type="number" id="remesasUsd" min="0" step="0.01" required />
+        </label>
+        <label>
+          Tasa CUP por 1 USD
+          <input type="number" id="remesasCupRate" step="0.01" />
+        </label>
+        <label>
+          Tasa MLC por 1 USD
+          <input type="number" id="remesasMlcRate" step="0.01" />
+        </label>
+        <button type="submit">Calcular</button>
+      </form>
+      <div id="remesasResultado" class="card result-box"></div>
+    </section>
+
+    <section id="conocenosSection" class="section">
+      <h2>Conócenos</h2>
+      <div class="card">
+        <p>
+          Cubaclick es una tienda moderna y una agencia de sorpresas que conecta
+          a las familias dentro y fuera de Cuba. Desde alimentos y aseo hasta combos,
+          remesas y momentos especiales, trabajamos con transparencia y cariño.
+        </p>
+        <p>
+          Nuestro objetivo es que enviar amor a los tuyos sea fácil, claro y seguro.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cartPanel" class="side-panel">
+    <div class="side-panel-header">
+      <h3>Carrito</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button">&times;</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        Total: <span id="cartTotal">0</span> USD
+      </div>
+      <button id="checkoutBtn" type="button">Ir a checkout</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <section id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Checkout por WhatsApp</h3>
+        <button class="icon-btn" id="closeCheckoutBtn" type="button">&times;</button>
+      </div>
+      <form id="checkoutForm" class="form-grid">
+        <label>
+          Nombre y apellidos del familiar
+          <input type="text" id="chkNombre" required />
+        </label>
+        <label>
+          Teléfono
+          <input type="tel" id="chkTelefono" required />
+        </label>
+        <label>
+          Dirección
+          <textarea id="chkDireccion" rows="2" required></textarea>
+        </label>
+        <label>
+          Nota opcional al mensajero
+          <textarea id="chkNota" rows="2"></textarea>
+        </label>
+        <button type="submit">Enviar pedido por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="adminModal" class="modal">
+    <div class="modal-content admin">
+      <div class="modal-header">
+        <h3>Panel de Administración</h3>
+        <button class="icon-btn" id="closeAdminBtn" type="button">&times;</button>
+      </div>
+      <div id="adminLogin">
+        <p>Introduce la contraseña de administrador:</p>
+        <input type="password" id="adminPassword" placeholder="********" />
+        <button id="adminLoginBtn" type="button">Entrar</button>
+        <p class="hint">Contraseña: <strong>Cubaclick2020@*</strong></p>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <p class="hint">
+          Enlace de la tienda para compartir con tus clientes:
+          <span id="storeUrl" class="store-url"></span>
+        </p>
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-admin-target="adminProductos" type="button">Productos</button>
+          <button class="admin-tab" data-admin-target="adminCombos" type="button">Combos</button>
+          <button class="admin-tab" data-admin-target="adminRemesas" type="button">Remesas</button>
+          <button class="admin-tab" data-admin-target="adminPortada" type="button">Portada</button>
+          <button class="admin-tab" data-admin-target="adminReportes" type="button">Reportes</button>
+        </div>
+
+        <div id="adminProductos" class="admin-section active">
+          <h4>Productos</h4>
+          <button id="addProductBtn" class="secondary" type="button">Agregar producto</button>
+          <table class="admin-table" id="adminProductsTable">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio USD</th>
+                <th>Stock</th>
+                <th>Unidad</th>
+                <th>Imagen (URL)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="adminCombos" class="admin-section">
+          <h4>Combos</h4>
+          <button id="addComboBtn" class="secondary" type="button">Agregar combo</button>
+          <table class="admin-table" id="adminCombosTable">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio USD</th>
+                <th>Imagen (URL)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="adminRemesas" class="admin-section">
+          <h4>Configuración Remesas</h4>
+          <form id="adminRemesasForm" class="form-grid">
+            <label>
+              Tasa CUP por 1 USD
+              <input type="number" id="adminCupRate" step="0.01" />
+            </label>
+            <label>
+              Tasa MLC por 1 USD
+              <input type="number" id="adminMlcRate" step="0.01" />
+            </label>
+            <label>
+              WhatsApp para recibir pedidos (solo números, sin +)
+              <input type="tel" id="adminWpDestino" />
+            </label>
+            <button type="submit">Guardar</button>
+          </form>
+        </div>
+
+        <div id="adminPortada" class="admin-section">
+          <h4>Portada</h4>
+          <p>Pega una URL de imagen para usarla como portada del inicio.</p>
+          <input type="url" id="adminPortadaUrl" placeholder="https://..." />
+          <button id="savePortadaBtn" type="button">Guardar portada</button>
+        </div>
+
+        <div id="adminReportes" class="admin-section">
+          <h4>Reportes</h4>
+          <p class="hint">Productos y combos más vendidos.</p>
+          <div id="reportesTop" class="sales-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="clickSound" src="click.wav" preload="auto"></audio>
+</body>
+</html>
